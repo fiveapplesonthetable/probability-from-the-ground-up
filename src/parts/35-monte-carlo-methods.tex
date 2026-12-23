@@ -412,9 +412,10 @@ $\Var(e^U) = \E[e^{2U}] - (\E e^U)^2 = \frac{e^2-1}{2} - (e-1)^2 \approx 0.2420$
 Now use antithetic pairs: average $\frac12(e^U + e^{1-U})$. Because $e^x$ is
 increasing, $e^U$ and $e^{1-U}$ are negatively correlated. A computation gives
 $\Var\bigl(\tfrac12(e^U+e^{1-U})\bigr) \approx 0.0039$ -- about \emph{sixty times}
-smaller than the plain estimator's per-sample variance, while using the same
-number of function evaluations. Sixty times less variance is the same accuracy
-as sixty times more brute-force samples, for no extra cost.
+smaller than the plain estimator's per-sample variance. Each pair costs two function
+evaluations, so for the same number of evaluations the variance is about \emph{thirty
+times} smaller. That is the same accuracy as thirty times more brute-force samples, for
+no extra cost.
 \end{example}
 
 \begin{happeningbox}
