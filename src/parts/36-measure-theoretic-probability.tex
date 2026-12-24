@@ -269,11 +269,13 @@ $(-\infty, x]$). Its members are the \emph{Borel sets}.
 \begin{happeningbox}
 The Borel sets are precisely ``everything you can reach from intervals by
 countably many ands, ors, and nots.'' That includes every open set, every closed
-set, every single point, the rationals, the irrationals, the Cantor set, and any
-combination of these you could possibly describe with ordinary mathematical
-language. It is genuinely hard --- impossible without the axiom of choice --- to
-exhibit a subset of $\R$ that is \emph{not} Borel. So when we restrict events to
-Borel sets, we lose nothing you will ever want and we shed every pathology. The
+set, every single point, the rationals, the irrationals, the Cantor set, and
+practically any combination of these you will ever meet. It is genuinely hard to
+exhibit a subset of $\R$ that is \emph{not} Borel, though it can be done explicitly:
+the shadow (projection) on a line of a Borel set in the plane, called an
+\emph{analytic} set, need not be Borel. Analytic sets still have a length; it is a set
+with no length at all, like Vitali's, that needs the axiom of choice. So when we restrict events to
+Borel sets, we lose almost nothing you will ever want and we shed every pathology. The
 Borel $\sigma$-algebra is the precise formalization of ``the reasonable subsets of
 the line.'' Every density, every CDF, every ``$\P(a \le X \le b)$'' you wrote in
 earlier chapters was secretly a statement about Borel sets.
@@ -508,7 +510,7 @@ violate by accident. Constants are measurable. Indicators $\ind_A$ are measurabl
 iff $A \in \mathcal{F}$. Sums, products, maxima, minima, and limits of measurable
 functions are measurable. Every continuous function $\R \to \R$ is Borel
 measurable, as is every monotone function and every piecewise-defined function you
-would write down. To build a \emph{non}-measurable function you essentially have to
+would write down. To build a function that is not even Lebesgue measurable you have to
 invoke a non-measurable set like Vitali's. In all of applied probability you will
 never meet one; the definition is there to fence out monsters, not to trip you.
 \end{example}
@@ -653,7 +655,9 @@ with respect to Lebesgue measure). In that case $f$ is the local exchange rate
 between probability and length: $\P_X(B) = \int_B f\,\dd\lambda$. A distribution is
 \emph{discrete} when, by contrast, all its mass sits on a countable set of atoms
 (a sum of Dirac measures). And nothing forces a distribution to be one or the
-other.
+other. It can mix the two, or contain a third kind of part: a \emph{singular} law, such
+as the Cantor law (uniform on the Cantor set), has no atoms, yet puts all its mass on a
+set of zero length and so has no density.
 \end{focusbox}
 
 \begin{example}[A variable that is neither discrete nor continuous]

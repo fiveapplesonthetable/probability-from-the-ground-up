@@ -456,7 +456,9 @@ classifier; once more, learning is MLE.
 
 There is no closed form for $\hat w$ this time, but the news is good: $\ell$ is
 \emph{concave} in $(w,b)$, so gradient ascent cannot get stuck in a bad local
-optimum. The gradient is strikingly clean:
+optimum. (There may be no optimum to reach, though: if some line separates the two
+classes perfectly, $\ell$ keeps rising as the weights grow without bound. A penalty on
+large weights cures this.) The gradient is strikingly clean:
 \[
   \frac{\partial \ell}{\partial w} = \sum_{i=1}^n (y_i - \hat p_i)\,x_i.
 \]
@@ -624,9 +626,9 @@ Iterate E, M, E, M until the parameters stop moving.
 EM is a guided dance between belief and evidence. The E-step says ``given what I
 currently believe the clusters are, how should I split the credit for each
 point?'' The M-step says ``given that split of credit, what clusters best explain
-it?'' Each step can only \emph{increase} the likelihood, so the dance always
-climbs -- though, unlike logistic regression, possibly to a local rather than the
-global peak.
+it?'' No step can ever \emph{lower} the likelihood, so the dance never goes
+downhill -- though, unlike logistic regression, it may end at a local rather than the
+global peak, and climbing alone does not guarantee that it reaches a peak at all.
 \end{intuitionbox}
 
 \begin{whybox}

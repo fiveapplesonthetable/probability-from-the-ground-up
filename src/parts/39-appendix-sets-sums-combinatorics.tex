@@ -657,10 +657,11 @@ bookkeeping.
 constantly needs the size of a union: ``how many distinct users visited page
 $A$ \emph{or} page $B$ \emph{or} page $C$?'' Storing every user id is
 expensive, so systems keep a tiny probabilistic sketch (a Bloom filter or a
-HyperLogLog counter) of each set. To estimate the union from the individual
-sketches, engineers apply exactly Theorem~\ref{ch39:incexc}: add the
-single-set cardinalities, subtract the pairwise intersections, add back the
-triples. The same alternating signs that fix double-counting on a Venn diagram
+HyperLogLog counter) of each set. Unions are the easy part: two sketches merge into
+the sketch of the union, whose size can be read off directly. Intersections (``how
+many visited $A$ \emph{and} $B$?'') do not merge, so engineers solve
+Theorem~\ref{ch39:incexc} for them: $\abs{A\cap B} = \abs{A}+\abs{B}-\abs{A\cup B}$,
+and similarly for triples. The same alternating signs that fix double-counting on a Venn diagram
 fix it at the scale of billions of rows. When you read about ``set
 cardinality estimation'' in a modern database, you are reading inclusion--
 exclusion wearing an engineering hat.

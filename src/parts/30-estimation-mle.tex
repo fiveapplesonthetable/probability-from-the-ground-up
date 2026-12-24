@@ -724,9 +724,10 @@ which nudges every estimate toward $1/2$ (it is, not coincidentally, the
 Bayesian posterior mean under a uniform prior -- the next chapter). With $0$
 heads in $5$ it returns $1/7\approx 0.14$ instead of $0$: still ``probably
 tail-heavy,'' but not absurdly certain. $\tilde p$ is \emph{biased} -- it leans
-toward $1/2$ -- yet for moderate $n$ and $p$ not too near $0$ or $1$ it often has
-\emph{smaller MSE} than the unbiased $\hat p$, because the variance reduction
-near the boundaries outweighs the small bias. A pinch of bias bought a calmer,
+toward $1/2$ -- yet for $p$ in the middle, roughly between $0.15$ and $0.85$, it has
+\emph{smaller MSE} than the unbiased $\hat p$, because there the variance reduction
+outweighs the small bias. (Near $0$ and $1$ it loses: $\hat p$ has almost no variance
+left to reduce, and the pull toward $1/2$ is nearly all cost.) A pinch of bias bought a calmer,
 more reliable estimator.
 \end{example}
 
@@ -766,7 +767,7 @@ obvious estimator is to use each sample mean for its own parameter, and each
 sample mean is individually unbiased and efficient. Yet Charles Stein proved in
 $1956$ that for dimension $\ge 3$ this obvious estimator is \emph{inadmissible}:
 the James--Stein estimator, which deliberately \emph{shrinks} all the sample
-means toward a common point, has \emph{strictly smaller total MSE} for every
+means toward a common point fixed in advance, has \emph{strictly smaller total MSE} for every
 true value of the parameters. Borrowing strength across problems that have
 nothing to do with each other beats handling each alone. The resolution is the
 chapter's thesis taken to its extreme: a dose of bias (shrinkage) can buy enough

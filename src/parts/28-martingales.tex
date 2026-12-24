@@ -435,7 +435,7 @@ $a/b$; the merest bias bends it into a cliff.
 \end{tikzpicture}
 \caption{Starting from \$$10$, the chance of reaching a target \$$b$ before going broke. At a perfectly
 fair game (blue) the probability is exactly the ratio $a/b$, decaying gently as $1/b$. Introduce a mere
-one-percent house edge (red, $q/p = 51/49$) and the success probability collapses exponentially in the
+two-percent house edge (red, $q/p = 51/49$) and the success probability collapses exponentially in the
 distance to the target --- the same arithmetic that keeps casinos solvent. Both curves come straight
 from optional stopping applied to the appropriate martingale, with no difference equations.}
 \label{ch28:fig-ruin}
@@ -614,7 +614,7 @@ $\alpha > \beta$. Ballots are counted in a uniformly random order. What is the p
 Read the count \emph{backwards} from the final tally. Let $M_k$ be the running value
 (A's lead)$/$(votes counted) when read from the end; this turns out to be a martingale in the reverse
 direction (a ``backward martingale,'' the same projection idea run in reverse). Optional stopping at
-the first time A's lead would touch zero, combined with the constant-expectation property, collapses the
+the first time A's lead would touch zero (or when only one vote is left, if it never does), combined with the constant-expectation property, collapses the
 whole combinatorial problem to the clean answer
 \[
   \P(\text{A always strictly ahead}) = \frac{\alpha - \beta}{\alpha + \beta}.
