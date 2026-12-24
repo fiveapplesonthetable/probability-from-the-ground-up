@@ -621,10 +621,11 @@ shuffling a deck of cards by the standard riffle shuffle exhibits a sharp
 $0.92$), after $6$ and $7$ the distance falls to $0.61$ and $0.33$, and after $10$ it is
 down to $0.04$. The TV distance stays near $1$,
 then plunges to near $0$ over a window much shorter than the mixing time itself ---
-a probabilistic phase transition. The famous headline ``seven shuffles'' is
-exactly this cutoff for $52$ cards: $\ceil{\tfrac32 \log_2 52} = 9$, with
-the curtain falling around $7$. Convergence, it turns out, can be an event rather
-than a trend.
+a probabilistic phase transition. For $n$ cards the cutoff sits near
+$\tfrac32 \log_2 n$ shuffles, about $8.6$ for $52$ cards. For so small a deck the
+fall is spread over roughly $5$ to $9$ shuffles, and the famous headline ``seven
+shuffles'' names the point where the distance first drops below a half.
+Convergence, it turns out, can be an event rather than a trend.
 \end{paradoxbox}
 
 \section{Headline Application I: PageRank}
